@@ -1,0 +1,8 @@
+{
+  "name": "Vivekananda Shikya Kendra",
+  "description": "Official institutional website for Vivekananda Shikya Kendra in Kuruda, Balasore, Odisha — BSE Odisha academics from Nursery to Class X, campus life, and admissions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
