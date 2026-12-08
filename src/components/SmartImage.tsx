@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 
+export type PictureAnimateRole = 'hero' | 'gallery' | 'editorial' | 'lightbox';
+
 interface SmartImageProps {
   src: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
   loading?: 'lazy' | 'eager';
+  animateRole?: PictureAnimateRole;
+  isLoaderHero?: boolean;
 }
 
 export const SmartImage: React.FC<SmartImageProps> = ({
@@ -14,6 +18,8 @@ export const SmartImage: React.FC<SmartImageProps> = ({
   className = 'w-full h-full object-cover',
   fallbackLabel,
   loading = 'lazy',
+  animateRole,
+  isLoaderHero = false,
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -22,6 +28,8 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       <div
         role="img"
         aria-label={alt}
+        data-picture-animate={animateRole}
+        data-vsk-hero-img={isLoaderHero ? '' : undefined}
         className="w-full h-full bg-surface-container border border-hairline flex flex-col items-center justify-center p-6 text-center select-none"
       >
         <svg
@@ -52,6 +60,8 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       loading={loading}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
+      data-picture-animate={animateRole}
+      data-vsk-hero-img={isLoaderHero ? '' : undefined}
       className={className}
     />
   );

@@ -1,3 +1,5 @@
+import heroVivekanandaPortrait from '../../Sepia Cloister Portrait in Rust Robes.png';
+
 export type PageRoute =
   | 'home'
   | 'about'
@@ -10,8 +12,7 @@ export type AcademicStageKey = 'preprimary' | 'primary' | 'middle' | 'secondary'
 export const IMAGES = {
   crest:
     'https://lh3.googleusercontent.com/aida/ALJJyrD0I9jRA3nXy6EiijtB1d4i7iB-o2UJwjjRxXSMA7RRIRqzNLwK6uluCl9sKRZlnBSG6jXOlPKCHWb6bgDAjJxO_wBuXCcELbe23DyTW__j8DpjUOjvZBovBWAeSaaYY-hRuujsvM5p6_8uwN_gmBoZxUOoy-EXdDGJpgnJQDKH65_v1c-0KVeL7yfc1SpAjP1rhTNIdIRxWpqTqTfiayUoMSRWX9FkzKsEzmyheiKqpans',
-  heroCampus:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDNkGCH46uB6qrHcGWssHh9q4XKyckltBFTOpViBM4e1A69SwqhniMdEG93r_lPwwmShjfP9JhFa0Rzv5fZtVbNRJmx-J1VZ0_J043s7BKl1Eyx1yl8jL9Oq321-N0LdwUIu0uS2EaBwmoaar6wA3tVi28R1NWdrbOotpu_b_DqijHJUc3uhuTp2onv0MP1VamQ8QC2NGawMjy8P53nqzHfLxExoQE-G5OAc0lQpe8J6Pj2LGGF',
+  heroCampus: heroVivekanandaPortrait,
   lifeAssembly:
     'https://lh3.googleusercontent.com/aida/ALJJyrDEtQV2p08zfrDTWcGKjtyzjTVGH-LfllpSNuubOoj2ndMxLV9d2DMIAfZYsUNcnbOFuYZAd4h6gzn9ZqZ2zq3aoSTpHn8OLxioDHtuMsVyZVOLcXQ1AtrL8UKGMfQpJrBHoIlxcIFjkeKYp-ltupyCELcPz7F0cRLBiP8exP9HSgQZUrZOuqwhf-PsdO5dKwh7duqQacPZEeR1gSpfZFsQ-t38imsmqWy-M3j5R7Lha0CUTHcCBfDe',
   lifeClassroom:

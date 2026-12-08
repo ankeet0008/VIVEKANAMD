@@ -24,6 +24,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           alt="Sunlit veranda colonnade at Vivekananda Shikya Kendra in Kuruda"
           className="absolute inset-0 w-full h-full object-cover object-center"
           loading="eager"
+          animateRole="hero"
           fallbackLabel="VSK Veranda Colonnade"
         />
         <div className="absolute inset-0 bg-scrim/55" aria-hidden="true" />
@@ -49,6 +50,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <SmartImage
               src={IMAGES.aboutVivekananda}
               alt="Bust of Swami Vivekananda in the shaded courtyard garden at VSK"
+              animateRole="editorial"
               className="w-full h-full object-cover"
               fallbackLabel="Swami Vivekananda Patronage"
             />
@@ -121,6 +123,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <SmartImage
                 src={IMAGES.aboutHeritage}
                 alt="Traditional brass school bell under the veranda eaves beside a banyan tree"
+                animateRole="editorial"
                 className="w-full h-full object-cover"
                 fallbackLabel="Heritage Bell & Courtyard"
               />
@@ -177,6 +180,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <SmartImage
               src={IMAGES.aboutPrincipal}
               alt="Principal Smt. Manorama Mishra in the VSK library study"
+              animateRole="editorial"
               className="w-full h-full object-cover"
               fallbackLabel="Smt. Manorama Mishra"
             />

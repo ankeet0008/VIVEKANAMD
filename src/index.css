@@ -117,3 +117,44 @@
     color: var(--color-on-surface);
   }
 }
+
+/* BEGIN VSK LETTER-MASK LOADER CSS */
+.vsk-loader-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+.vsk-loader-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vsk-loader-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(120px, 22vw, 320px);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.vsk-loader-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8A7F74;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+/* END VSK LETTER-MASK LOADER CSS */

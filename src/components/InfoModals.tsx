@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { X } from 'lucide-react';
 import { SCHOOL_NEWS_CIRCULARS } from '../data/schoolData';
 import { LegalDocType } from './Footer';
@@ -216,6 +217,8 @@ interface GalleryLightboxProps {
 }
 
 export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({ item, onClose }) => {
+  const imageFrameRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!item) return;
     const handleEsc = (e: KeyboardEvent) => {
@@ -224,6 +227,34 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({ item, onClose 
     document.addEventListener('keydown', handleEsc);
     return () => document.removeEventListener('keydown', handleEsc);
   }, [item, onClose]);
+
+  useEffect(() => {
+    const frame = imageFrameRef.current;
+    if (!item || !frame) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const img = frame.querySelector('[data-picture-animate="lightbox"]');
+      gsap.fromTo(
+        frame,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.07 },
+          { scale: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+    }, frame);
+
+    return () => ctx.revert();
+  }, [item]);
 
   if (!item) return null;
 
@@ -251,10 +282,11 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({ item, onClose 
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
-        <div className="aspect-[4/3] overflow-hidden bg-surface-container">
+        <div ref={imageFrameRef} className="aspect-[4/3] overflow-hidden bg-surface-container">
           <SmartImage
             src={item.src}
             alt={item.alt}
+            animateRole="lightbox"
             className="w-full h-full object-cover"
             fallbackLabel={item.caption}
           />

@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-surface border-b border-hairline">
+      <header data-vsk-header className="sticky top-0 z-40 bg-surface border-b border-hairline">
         {/* Top Utility Bar */}
         <div className="border-b border-hairline bg-surface-container py-gutter-xs px-gutter-lg">
           <p className="text-center font-label text-label-md uppercase text-on-surface-muted tracking-widest">

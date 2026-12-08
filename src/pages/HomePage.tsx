@@ -37,28 +37,37 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative w-full min-h-[600px] lg:min-h-[680px] flex items-end bg-scrim overflow-hidden">
+      <section className="relative w-full min-h-[600px] lg:min-h-[700px] flex items-end bg-scrim overflow-hidden">
         <SmartImage
           src={IMAGES.heroCampus}
-          alt="Morning sunlight across the courtyard of Vivekananda Shikya Kendra in Kuruda, Balasore"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          alt="Swami Vivekananda in rust robes standing in a sunlit cloister"
+          className="absolute inset-0 w-full h-full object-cover object-[70%_14%] sm:object-[62%_14%] lg:object-[center_14%]"
           loading="eager"
-          fallbackLabel="Kuruda Campus Courtyard"
+          animateRole="hero"
+          isLoaderHero
+          fallbackLabel="Swami Vivekananda — Kuruda Campus"
         />
-        <div className="absolute inset-0 bg-scrim/55" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-scrim/85 via-scrim/45 to-scrim/10"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/25 to-transparent"
+          aria-hidden="true"
+        />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg">
-          <div className="max-w-3xl flex flex-col gap-gutter-lg">
-            <span className="font-label text-label-lg uppercase text-ivory">
+          <div className="max-w-xl lg:max-w-2xl flex flex-col gap-gutter-lg">
+            <span data-vsk-hero-label className="font-label text-label-lg uppercase text-ivory">
               Kuruda · Bahanaga · Balasore, Odisha
             </span>
-            <h1 className="font-display text-display-xl-mobile md:text-display-xl text-ivory text-balance">
+            <h1 data-vsk-hero-headline className="font-display text-display-xl-mobile md:text-display-xl text-ivory text-balance">
               Vivekananda Shikya Kendra shapes minds that feel{' '}
               <em className="italic font-normal">fearless</em>.
             </h1>
-            <p className="font-body text-body-lg text-ivory max-w-prose text-pretty">
+            <p data-vsk-hero-sub className="font-body text-body-lg text-ivory max-w-prose text-pretty">
               A school in Kuruda built on Swami Vivekananda’s ideal of education as the manifestation of perfection already in every child.
             </p>
-            <div className="pt-gutter-sm">
+            <div data-vsk-hero-cta className="pt-gutter-sm">
               <button
                 type="button"
                 onClick={() => onNavigate('admissions', { sectionId: 'top' })}
@@ -220,9 +229,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div data-picture-gallery className="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
             {LIFE_AT_VSK_GALLERY.map((item) => (
-              <figure key={item.caption} className="flex flex-col gap-gutter-sm group">
+              <figure key={item.caption} data-picture-card className="flex flex-col gap-gutter-sm group">
                 <button
                   type="button"
                   onClick={() => onSelectGalleryItem(item)}
@@ -232,6 +241,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <SmartImage
                     src={item.src}
                     alt={item.alt}
+                    animateRole="gallery"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     fallbackLabel={item.caption}
                   />
@@ -255,6 +265,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <SmartImage
               src={IMAGES.signatureYoga}
               alt="Students practicing morning yoga and quiet meditation beneath courtyard trees"
+              animateRole="editorial"
               className="w-full h-full object-cover"
               fallbackLabel="Morning Yoga & Assembly"
             />

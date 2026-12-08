@@ -63,6 +63,7 @@ export const AcademicsPage: React.FC<AcademicsPageProps> = ({ onNavigate }) => {
           alt="Sunlit classroom with warm teak desks at Vivekananda Shikya Kendra"
           className="absolute inset-0 w-full h-full object-cover object-center"
           loading="eager"
+          animateRole="hero"
           fallbackLabel="BSE Odisha Academics"
         />
         <div className="absolute inset-0 bg-scrim/70" aria-hidden="true" />
@@ -157,14 +158,15 @@ export const AcademicsPage: React.FC<AcademicsPageProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <div data-picture-gallery className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
             {STAGES_LIST.map((stage) => (
-              <article key={stage.key} className="border border-hairline bg-surface flex flex-col">
+              <article key={stage.key} data-picture-card className="border border-hairline bg-surface flex flex-col group">
                 <div className="aspect-[16/10] overflow-hidden bg-surface-container">
                   <SmartImage
                     src={stage.img}
                     alt={stage.alt}
-                    className="w-full h-full object-cover"
+                    animateRole="gallery"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     fallbackLabel={stage.title}
                   />
                 </div>

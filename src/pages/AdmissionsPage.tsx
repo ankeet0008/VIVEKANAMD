@@ -95,6 +95,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({ onOpenFees }) =>
           alt="Parents and child walking into the sunlit courtyard of Vivekananda Shikya Kendra"
           className="absolute inset-0 w-full h-full object-cover object-center"
           loading="eager"
+          animateRole="hero"
           fallbackLabel="Admissions 2026–27"
         />
         <div className="absolute inset-0 bg-scrim/55" aria-hidden="true" />

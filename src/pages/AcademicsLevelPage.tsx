@@ -31,6 +31,7 @@ export const AcademicsLevelPage: React.FC<AcademicsLevelPageProps> = ({
           alt="VSK students reading and writing attentively with teacher guidance"
           className="absolute inset-0 w-full h-full object-cover object-center"
           loading="eager"
+          animateRole="hero"
           fallbackLabel={stage.label}
         />
         <div className="absolute inset-0 bg-scrim/70" aria-hidden="true" />
@@ -176,16 +177,18 @@ export const AcademicsLevelPage: React.FC<AcademicsLevelPageProps> = ({
               Moments from this Stage
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div data-picture-gallery className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
             {stage.moments.map((moment) => (
               <div
                 key={moment.alt}
-                className="aspect-[4/3] overflow-hidden bg-surface-container"
+                data-picture-card
+                className="aspect-[4/3] overflow-hidden bg-surface-container group"
               >
                 <SmartImage
                   src={moment.src}
                   alt={moment.alt}
-                  className="w-full h-full object-cover"
+                  animateRole="gallery"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   fallbackLabel={stage.label}
                 />
               </div>

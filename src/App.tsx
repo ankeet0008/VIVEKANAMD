@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AcademicStageKey, PageRoute } from './data/schoolData';
+import { usePictureAnimations } from './hooks/usePictureAnimations';
 import { Header } from './components/Header';
 import { Footer, LegalDocType } from './components/Footer';
 import { FeeStructureModal } from './components/FeeStructureModal';
@@ -13,6 +14,11 @@ import {
   LegalModal,
   NewsEventsModal,
 } from './components/InfoModals';
+import {
+  runVskHeroAndHeaderReveal,
+  shouldPlayVskLoader,
+  VskPageLoader,
+} from './components/VskPageLoader';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { AcademicsPage } from './pages/AcademicsPage';
@@ -51,6 +57,30 @@ export default function App() {
   const initial = parseHashRoute();
   const [currentPage, setCurrentPage] = useState<PageRoute>(initial.page);
   const [selectedStage, setSelectedStage] = useState<AcademicStageKey>(initial.stage);
+  const [loaderActive, setLoaderActive] = useState<boolean>(
+    () => initial.page === 'home' && shouldPlayVskLoader()
+  );
+  const loaderUsedOnHomeRef = useRef<boolean>(loaderActive);
+  const heroRevealCleanupRef = useRef<(() => void) | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  usePictureAnimations(mainRef, [currentPage, selectedStage, loaderActive], {
+    skipHeroEntrance: currentPage === 'home' && loaderUsedOnHomeRef.current,
+    loaderActive,
+  });
+
+  useEffect(() => {
+    return () => {
+      heroRevealCleanupRef.current?.();
+    };
+  }, []);
+
+  const handleLoaderComplete = useCallback((withReveal: boolean) => {
+    setLoaderActive(false);
+    if (withReveal) {
+      heroRevealCleanupRef.current = runVskHeroAndHeaderReveal();
+    }
+  }, []);
   const [feesOpen, setFeesOpen] = useState(false);
   const [newsOpen, setNewsOpen] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
@@ -124,6 +154,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
+      {/* BEGIN VSK LETTER-MASK LOADER */}
+      {loaderActive && <VskPageLoader onComplete={handleLoaderComplete} />}
+      {/* END VSK LETTER-MASK LOADER */}
       <Header
         currentPage={currentPage}
         onNavigate={handleNavigate}
@@ -131,7 +164,7 @@ export default function App() {
         onOpenNews={() => setNewsOpen(true)}
       />
 
-      <main id="top" className="flex-1">
+      <main ref={mainRef} id="top" className="flex-1">
         {currentPage === 'home' && (
           <HomePage
             onNavigate={handleNavigate}
